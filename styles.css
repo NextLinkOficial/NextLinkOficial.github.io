@@ -740,6 +740,11 @@ legend {
     letter-spacing: -1px;
 }
 
+.project .credit {
+    color: var(--text-gray);
+    font-size: 14px;
+}
+
 .project blockquote p {
     font-size: 20px;
     font-weight: 500;
