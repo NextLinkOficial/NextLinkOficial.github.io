@@ -1,3 +1,7 @@
+/* Regra 60-30-10
+   60% escuros da marca: --background e --gray
+   30% neutros claros: --white e --light
+   10% destaque: roxo neon (botões, elo, ícones e escolhas ativas) */
 :root {
     --background: #1C1C1C;
     --white: #FAFAFA;
@@ -22,8 +26,6 @@
     --neon-gradient: linear-gradient(100deg, var(--purple), var(--bright-purple) 48%, var(--neon-purple));
     --neon-glow: 0 0 24px #8A2BFF99;
     --neon-glow-strong: 0 0 8px #C98BFF, 0 0 40px #8A2BFFCC;
-
-    --unik-orange: #FF5500;
 }
 
 * {
@@ -708,7 +710,7 @@ legend {
 }
 
 .project-unik {
-    background: var(--unik-orange);
+    background: var(--light);
 }
 
 .project-unik * {
@@ -769,13 +771,10 @@ legend {
 
 .process {
     padding: 64px 0;
-    background: var(--white);
 }
 
-.process h2,
-.process h3,
 .process p {
-    color: var(--dark);
+    color: var(--text-gray);
 }
 
 .process .container {
@@ -935,8 +934,7 @@ legend {
 }
 
 .contact form :focus-visible,
-.demo-site :focus-visible,
-.process :focus-visible {
+.demo-site :focus-visible {
     outline-color: var(--purple);
 }
 
@@ -1022,7 +1020,7 @@ legend {
     position: relative;
     background:
         radial-gradient(circle at 76% 56%, var(--dark-purple), var(--transparent-purple) 48%),
-        linear-gradient(160deg, var(--background) 40%, var(--deep-purple));
+        var(--background);
 }
 
 .button:not(.button-light, .button-outline, :disabled) {
@@ -1040,7 +1038,7 @@ legend {
 .service {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(160deg, var(--gray) 40%, var(--deep-purple));
+    background: var(--gray);
 }
 
 .service > * {
@@ -1048,19 +1046,27 @@ legend {
 }
 
 .service-highlight {
-    background: linear-gradient(140deg, var(--purple) 32%, var(--neon-purple));
+    background: var(--white);
+}
+
+.service-highlight :not(.button) {
+    color: var(--dark);
+}
+
+.service-highlight li ion-icon[name] {
+    color: var(--purple);
+}
+
+.service-highlight :focus-visible {
+    outline-color: var(--purple);
 }
 
 .demo-site .window-bar {
     background: var(--neon-gradient);
 }
 
-.demo-system {
-    background: linear-gradient(160deg, var(--background) 48%, var(--deep-purple));
-}
-
 .project-odonto {
-    background: linear-gradient(120deg, var(--gray) 48%, var(--dark-purple));
+    background: var(--gray);
 }
 
 .step-icon {
@@ -1073,12 +1079,12 @@ legend {
 
 .contact {
     background:
-        radial-gradient(circle at 8% 96%, var(--neon-purple), var(--transparent-purple) 48%),
-        linear-gradient(120deg, var(--purple), var(--dark-purple));
+        radial-gradient(circle at 0 100%, var(--purple), var(--transparent-purple) 56%),
+        var(--background);
 }
 
 .site-footer {
-    background: linear-gradient(var(--background) 32%, var(--deep-purple));
+    border-top: 2px solid var(--gray);
 }
 
 /* =====================
@@ -1192,7 +1198,7 @@ legend {
     }
 
     .service:hover::before {
-        opacity: 0.6;
+        opacity: 0.32;
     }
 }
 
@@ -1212,7 +1218,7 @@ legend {
         width: 720px;
         height: 720px;
         background: radial-gradient(circle, var(--purple), var(--transparent-purple) 64%);
-        opacity: 0.5;
+        opacity: 0.24;
         animation: glow-drift 8s ease-in-out infinite alternate;
     }
 
