@@ -13,6 +13,15 @@
 
     --purple: #5E17EB;
     --dark-purple: #430DAD;
+    --deep-purple: #1E0A4A;
+    --bright-purple: #6A20FF;
+    --neon-purple: #A127FF;
+    --glow-purple: #C98BFF;
+    --transparent-purple: #5E17EB00;
+
+    --neon-gradient: linear-gradient(100deg, var(--purple), var(--bright-purple) 48%, var(--neon-purple));
+    --neon-glow: 0 0 24px #8A2BFF99;
+    --neon-glow-strong: 0 0 8px #C98BFF, 0 0 40px #8A2BFFCC;
 
     --unik-orange: #FF5500;
 }
@@ -366,7 +375,7 @@ legend {
 
 .link-shape path {
     fill: none;
-    stroke: var(--purple);
+    stroke: url(#neon);
     stroke-width: 40;
     stroke-linecap: round;
     stroke-dasharray: 100 200;
@@ -985,6 +994,145 @@ legend {
 }
 
 /* =====================
+   Neon
+   ===================== */
+
+.neon-start { stop-color: var(--purple); }
+.neon-middle { stop-color: var(--bright-purple); }
+.neon-end { stop-color: var(--neon-purple); }
+
+.neon-text,
+.neon-text .word {
+    background: linear-gradient(100deg, var(--glow-purple), var(--neon-purple));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.link-back,
+.link-front {
+    filter: drop-shadow(0 0 16px var(--bright-purple));
+}
+
+.link-light {
+    display: none;
+}
+
+.hero {
+    position: relative;
+    background:
+        radial-gradient(circle at 76% 56%, var(--dark-purple), var(--transparent-purple) 48%),
+        linear-gradient(160deg, var(--background) 40%, var(--deep-purple));
+}
+
+.button:not(.button-light, .button-outline, :disabled) {
+    border-color: transparent;
+    background: var(--neon-gradient) border-box;
+    background-size: 200% 100%;
+    transition: background-position 0.4s, box-shadow 0.3s, translate 0.2s ease-out;
+}
+
+.button:not(.button-light, .button-outline, :disabled):hover {
+    background-position: 100% 0;
+    box-shadow: var(--neon-glow);
+}
+
+.service {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--gray) 40%, var(--deep-purple));
+}
+
+.service > * {
+    position: relative;
+}
+
+.service-highlight {
+    background: linear-gradient(140deg, var(--purple) 32%, var(--neon-purple));
+}
+
+.demo-site .window-bar {
+    background: var(--neon-gradient);
+}
+
+.demo-system {
+    background: linear-gradient(160deg, var(--background) 48%, var(--deep-purple));
+}
+
+.project-odonto {
+    background: linear-gradient(120deg, var(--gray) 48%, var(--dark-purple));
+}
+
+.step-icon {
+    background: linear-gradient(140deg, var(--purple), var(--neon-purple));
+}
+
+.process li:not(:last-child)::before {
+    background: linear-gradient(var(--neon-purple), var(--purple));
+}
+
+.contact {
+    background:
+        radial-gradient(circle at 8% 96%, var(--neon-purple), var(--transparent-purple) 48%),
+        linear-gradient(120deg, var(--purple), var(--dark-purple));
+}
+
+.site-footer {
+    background: linear-gradient(var(--background) 32%, var(--deep-purple));
+}
+
+/* =====================
+   Cursor do site (criado pelo script.js só com mouse)
+   ===================== */
+
+.has-cursor,
+.has-cursor *:not(input[type="text"], textarea) {
+    cursor: none !important;
+}
+
+.cursor-dot,
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 30;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.cursor-dot {
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border: 2px solid var(--purple);
+    background: var(--white);
+    box-shadow: var(--neon-glow-strong);
+}
+
+.cursor-ring {
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border: 2px solid var(--neon-purple);
+    box-shadow: var(--neon-glow), inset 0 0 0 2px var(--white);
+    transition: scale 0.2s ease-out, opacity 0.2s;
+}
+
+.cursor-visible .cursor-dot,
+.cursor-visible .cursor-ring {
+    opacity: 1;
+}
+
+.cursor-hover .cursor-ring {
+    scale: 1.6;
+}
+
+.cursor-press .cursor-ring {
+    scale: 0.7;
+}
+
+/* =====================
    Animações
    ===================== */
 
@@ -1005,6 +1153,160 @@ legend {
 @keyframes booking-arrival {
     from { background: var(--purple); transform: translateY(-16px); }
     40% { background: var(--purple); transform: translateY(0); }
+}
+
+@keyframes word-arrival {
+    from { opacity: 0; transform: translateY(48px) rotate(4deg); }
+}
+
+@keyframes light-run {
+    from { stroke-dashoffset: 16; }
+    60%, to { stroke-dashoffset: -100; }
+}
+
+@keyframes phone-float {
+    to { transform: translateY(-16px); }
+}
+
+@keyframes glow-drift {
+    to { transform: translate(-120px, 64px) scale(1.2); }
+}
+
+/* Luz dos cartões, em computador com mouse */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+    .service::before {
+        content: '';
+        position: absolute;
+        left: var(--light-x, 50%);
+        top: var(--light-y, 50%);
+        width: 560px;
+        height: 560px;
+        margin: -280px 0 0 -280px;
+        background: radial-gradient(circle, var(--neon-purple), var(--transparent-purple) 64%);
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .service:hover {
+        box-shadow: var(--neon-glow);
+    }
+
+    .service:hover::before {
+        opacity: 0.6;
+    }
+}
+
+/* Animações extras, só em computador com mouse */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .word {
+        display: inline-block;
+        animation: word-arrival 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+        animation-delay: calc(var(--index) * 60ms);
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        right: -80px;
+        top: -160px;
+        width: 720px;
+        height: 720px;
+        background: radial-gradient(circle, var(--purple), var(--transparent-purple) 64%);
+        opacity: 0.5;
+        animation: glow-drift 8s ease-in-out infinite alternate;
+    }
+
+    .hero .container {
+        position: relative;
+    }
+
+    .link-light {
+        display: block;
+    }
+
+    .link-light path {
+        stroke: var(--white);
+        stroke-width: 8;
+        stroke-dasharray: 16 200;
+        stroke-dashoffset: 16;
+        animation: light-run 4s 1.6s ease-in-out infinite backwards;
+    }
+
+    .link-light path:nth-child(2) { animation-delay: 2s; }
+    .link-light path:nth-child(3) { animation-delay: 2.4s; }
+
+    .link-stage .phone-front {
+        animation: phone-arrival 1s cubic-bezier(0.2, 0.8, 0.2, 1), phone-float 4s 1s ease-in-out infinite alternate;
+    }
+
+    .link-stage .phone-back {
+        animation: phone-arrival 1s cubic-bezier(0.2, 0.8, 0.2, 1), phone-float 5s 1s ease-in-out infinite alternate;
+    }
+
+    .reveal {
+        opacity: 0;
+        translate: 0 64px;
+        transition: opacity 0.7s, translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.is-visible {
+        opacity: 1;
+        translate: none;
+    }
+
+    .service {
+        transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+        transition: opacity 0.7s var(--delay, 0ms), translate 0.8s var(--delay, 0ms) cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.2s ease-out, box-shadow 0.3s;
+    }
+
+    .service li {
+        transition: translate 0.2s ease-out;
+    }
+
+    .service li:hover {
+        translate: 12px 0;
+    }
+
+    .client-logos img {
+        transition: scale 0.3s;
+    }
+
+    .client-logos img:hover {
+        scale: 1.12;
+    }
+
+    .project .phone {
+        transition: translate 0.4s ease-out, rotate 0.4s ease-out;
+    }
+
+    .project:hover .phone {
+        translate: 0 -24px;
+        rotate: -2deg;
+    }
+
+    .step-icon {
+        transition: scale 0.3s, box-shadow 0.3s;
+    }
+
+    .process li:hover .step-icon {
+        scale: 1.16;
+        box-shadow: var(--neon-glow);
+    }
+
+    .process li:not(:last-child)::before {
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform 0.6s 0.3s ease-out;
+    }
+
+    .process li.is-visible:not(:last-child)::before {
+        transform: none;
+    }
+
+    .button {
+        transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.3s, translate 0.2s ease-out;
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -45,6 +45,140 @@ if (window.matchMedia('(hover: hover)').matches) {
 }
 
 /* =====================
+   Efeitos só para computador com mouse
+   ===================== */
+
+const desktopMouse = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+
+// Título entra palavra por palavra
+function splitTitle() {
+    const title = document.querySelector('.hero h1');
+    const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+    let index = 0;
+    textNodes.forEach((node) => {
+        const parts = node.textContent.split(/(\s+)/).filter(Boolean).map((part) => {
+            if (!part.trim()) return ' ';
+            const word = document.createElement('span');
+            word.className = 'word';
+            word.style.setProperty('--index', index++);
+            word.textContent = part;
+            return word;
+        });
+        node.replaceWith(...parts);
+    });
+}
+
+// Blocos aparecem conforme a rolagem
+function setupReveal() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+            if (!isIntersecting) return;
+            target.classList.add('is-visible');
+            observer.unobserve(target);
+        });
+    }, { threshold: 0.12 });
+
+    const selector = 'main h2, .service, .demo-window, .project .left, .process li, .faq details, .contact form';
+    document.querySelectorAll(selector).forEach((element) => {
+        const position = [...element.parentElement.children].indexOf(element);
+        if (element.matches('.service, .demo-window')) element.style.setProperty('--delay', `${position * 80}ms`);
+        element.classList.add('reveal');
+        observer.observe(element);
+    });
+}
+
+// Cartões inclinam e a luz segue o mouse
+function setupCards() {
+    document.querySelectorAll('.service').forEach((card) => {
+        card.addEventListener('pointermove', (event) => {
+            const box = card.getBoundingClientRect();
+            const x = (event.clientX - box.left) / box.width;
+            const y = (event.clientY - box.top) / box.height;
+            card.style.setProperty('--light-x', `${x * 100}%`);
+            card.style.setProperty('--light-y', `${y * 100}%`);
+            if (reducedMotion.matches) return;
+            card.style.setProperty('--tilt-x', `${(0.5 - y) * 6}deg`);
+            card.style.setProperty('--tilt-y', `${(x - 0.5) * 6}deg`);
+        });
+        card.addEventListener('pointerleave', () => {
+            card.style.removeProperty('--tilt-x');
+            card.style.removeProperty('--tilt-y');
+        });
+    });
+}
+
+// Botões principais são puxados pelo mouse
+function setupMagneticButtons() {
+    document.querySelectorAll('a.button').forEach((button) => {
+        button.addEventListener('pointermove', (event) => {
+            const box = button.getBoundingClientRect();
+            const x = event.clientX - box.left - box.width / 2;
+            const y = event.clientY - box.top - box.height / 2;
+            button.style.translate = `${x * 0.16}px ${y * 0.24}px`;
+        });
+        button.addEventListener('pointerleave', () => {
+            button.style.translate = '';
+        });
+    });
+}
+
+// Cursor: um ponto exato e um anel neon que vem atrás
+function setupCursor() {
+    const root = document.documentElement;
+    const dot = document.createElement('div');
+    const ring = document.createElement('div');
+    dot.className = 'cursor-dot';
+    ring.className = 'cursor-ring';
+    dot.setAttribute('aria-hidden', 'true');
+    ring.setAttribute('aria-hidden', 'true');
+    document.body.append(dot, ring);
+
+    const mouse = { x: 0, y: 0 };
+    const trail = { x: 0, y: 0 };
+    let frame = 0;
+
+    function follow() {
+        const speed = reducedMotion.matches ? 1 : 0.2;
+        trail.x += (mouse.x - trail.x) * speed;
+        trail.y += (mouse.y - trail.y) * speed;
+        ring.style.translate = `${trail.x}px ${trail.y}px`;
+        const moving = Math.abs(mouse.x - trail.x) + Math.abs(mouse.y - trail.y) > 0.2;
+        frame = moving ? requestAnimationFrame(follow) : 0;
+    }
+
+    document.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse' || !desktopMouse.matches) return;
+        mouse.x = event.clientX;
+        mouse.y = event.clientY;
+        if (!root.classList.contains('has-cursor')) Object.assign(trail, mouse);
+        dot.style.translate = `${mouse.x}px ${mouse.y}px`;
+        const typing = event.target.closest('input[type="text"], textarea');
+        root.classList.add('has-cursor');
+        root.classList.toggle('cursor-visible', !typing);
+        root.classList.toggle('cursor-hover', Boolean(event.target.closest('a, button, label, summary')));
+        if (!frame) frame = requestAnimationFrame(follow);
+    });
+    document.addEventListener('pointerdown', () => root.classList.add('cursor-press'));
+    document.addEventListener('pointerup', () => root.classList.remove('cursor-press'));
+    root.addEventListener('pointerleave', () => root.classList.remove('cursor-visible', 'cursor-press'));
+    desktopMouse.addEventListener('change', () => {
+        if (!desktopMouse.matches) root.classList.remove('has-cursor', 'cursor-visible');
+    });
+}
+
+if (desktopMouse.matches) {
+    setupCards();
+    setupCursor();
+    if (!reducedMotion.matches) {
+        splitTitle();
+        setupReveal();
+        setupMagneticButtons();
+    }
+}
+
+/* =====================
    Demonstração: site + sistema
    ===================== */
 
