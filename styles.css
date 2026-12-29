@@ -23,6 +23,9 @@
     --glow-purple: #C98BFF;
     --transparent-purple: #5E17EB00;
 
+    /* Tempo que o início da página espera a abertura terminar */
+    --intro-time: 2s;
+
     --neon-gradient: linear-gradient(100deg, var(--purple), var(--bright-purple) 48%, var(--neon-purple));
     --neon-glow: 0 0 24px #8A2BFF99;
     --neon-glow-strong: 0 0 8px #C98BFF, 0 0 40px #8A2BFFCC;
@@ -1093,6 +1096,84 @@ legend {
 }
 
 /* =====================
+   Abertura com a logo (termina sozinha, sem depender do script.js)
+   ===================== */
+
+.skip-intro {
+    --intro-time: 0s;
+}
+
+.skip-intro .intro {
+    display: none;
+}
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    animation: intro-end 2.8s forwards;
+}
+
+.intro::before,
+.intro::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 51%;
+    background: var(--background);
+}
+
+.intro::before {
+    left: 0;
+    animation: intro-open-left 0.8s 2s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+.intro::after {
+    right: 0;
+    animation: intro-open-right 0.8s 2s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+.intro-logo {
+    position: relative;
+    z-index: 1;
+    width: 72%;
+    max-width: 480px;
+    aspect-ratio: 688 / 408;
+    animation: intro-logo-out 0.4s 1.8s ease-in forwards;
+}
+
+.intro-logo svg,
+.intro-logo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.intro-logo svg {
+    overflow: visible;
+    filter: drop-shadow(0 0 20px var(--bright-purple));
+}
+
+.intro-logo path {
+    fill: none;
+    stroke: url(#intro-neon);
+    stroke-width: 36;
+    stroke-linecap: round;
+    stroke-dasharray: 100 200;
+    animation: link-draw 0.9s 0.1s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+
+.intro-logo img {
+    animation: intro-word 0.7s 0.8s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+
+/* =====================
    Cursor do site (criado pelo script.js só com mouse)
    ===================== */
 
@@ -1106,7 +1187,7 @@ legend {
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 30;
+    z-index: 50;
     border-radius: 50%;
     pointer-events: none;
     opacity: 0;
@@ -1150,6 +1231,35 @@ legend {
 @keyframes link-draw {
     from { stroke-dashoffset: 101; }
     to { stroke-dashoffset: 0; }
+}
+
+@keyframes intro-end {
+    99% { visibility: visible; }
+    to { visibility: hidden; }
+}
+
+@keyframes intro-word {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes intro-logo-out {
+    to { opacity: 0; transform: scale(1.4); }
+}
+
+@keyframes intro-open-left {
+    from { box-shadow: 0 0 40px var(--neon-purple); }
+    to { transform: translateX(-120%); box-shadow: 0 0 40px var(--neon-purple); }
+}
+
+@keyframes intro-open-right {
+    from { box-shadow: 0 0 40px var(--neon-purple); }
+    to { transform: translateX(120%); box-shadow: 0 0 40px var(--neon-purple); }
+}
+
+@keyframes intro-fade {
+    0%, 60% { opacity: 1; visibility: visible; }
+    to { opacity: 0; visibility: hidden; }
 }
 
 @keyframes phone-arrival {
@@ -1212,7 +1322,7 @@ legend {
     .word {
         display: inline-block;
         animation: word-arrival 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-        animation-delay: calc(var(--index) * 60ms);
+        animation-delay: calc(var(--intro-time) + var(--index) * 60ms);
     }
 
     .hero::before {
@@ -1240,18 +1350,18 @@ legend {
         stroke-width: 8;
         stroke-dasharray: 16 200;
         stroke-dashoffset: 16;
-        animation: light-run 4s 1.6s ease-in-out infinite backwards;
+        animation: light-run 4s calc(var(--intro-time) + 1.6s) ease-in-out infinite backwards;
     }
 
-    .link-light path:nth-child(2) { animation-delay: 2s; }
-    .link-light path:nth-child(3) { animation-delay: 2.4s; }
+    .link-light path:nth-child(2) { animation-delay: calc(var(--intro-time) + 2s); }
+    .link-light path:nth-child(3) { animation-delay: calc(var(--intro-time) + 2.4s); }
 
     .link-stage .phone-front {
-        animation: phone-arrival 1s cubic-bezier(0.2, 0.8, 0.2, 1), phone-float 4s 1s ease-in-out infinite alternate;
+        animation: phone-arrival 1s var(--intro-time) cubic-bezier(0.2, 0.8, 0.2, 1) backwards, phone-float 4s calc(var(--intro-time) + 1s) ease-in-out infinite alternate;
     }
 
     .link-stage .phone-back {
-        animation: phone-arrival 1s cubic-bezier(0.2, 0.8, 0.2, 1), phone-float 5s 1s ease-in-out infinite alternate;
+        animation: phone-arrival 1s var(--intro-time) cubic-bezier(0.2, 0.8, 0.2, 1) backwards, phone-float 5s calc(var(--intro-time) + 1s) ease-in-out infinite alternate;
     }
 
     .reveal {
@@ -1322,15 +1432,15 @@ legend {
 
 @media (prefers-reduced-motion: no-preference) {
     .link-back path {
-        animation: link-draw 1.2s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+        animation: link-draw 1.2s var(--intro-time) cubic-bezier(0.6, 0, 0.2, 1) backwards;
     }
 
     .link-front path {
-        animation: link-draw 0.8s 0.4s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+        animation: link-draw 0.8s calc(var(--intro-time) + 0.4s) cubic-bezier(0.6, 0, 0.2, 1) backwards;
     }
 
     .link-stage .phone {
-        animation: phone-arrival 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        animation: phone-arrival 1s var(--intro-time) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
     }
 }
 
@@ -1342,6 +1452,16 @@ legend {
     * {
         animation: none !important;
         transition: none !important;
+    }
+
+    /* Versão calma da abertura: a logo parada, que some aos poucos */
+    body .intro {
+        animation: intro-fade 1.6s forwards !important;
+    }
+
+    .intro::before,
+    .intro::after {
+        animation: none;
     }
 }
 

@@ -28,8 +28,35 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="./styles.css">
+
+    <!-- A abertura toca uma vez por visita e não atrasa links diretos para uma seção -->
+    <script>
+        try {
+            if (location.hash || sessionStorage.getItem('intro-seen')) document.documentElement.classList.add('skip-intro');
+            sessionStorage.setItem('intro-seen', '1');
+        } catch (error) {
+            document.documentElement.classList.add('skip-intro');
+        }
+    </script>
 </head>
 <body>
+    <div class="intro" aria-hidden="true">
+        <div class="intro-logo">
+            <svg viewBox="84 204 688 408">
+                <defs>
+                    <linearGradient id="intro-neon" gradientUnits="userSpaceOnUse" x1="180" y1="590" x2="660" y2="220">
+                        <stop class="neon-start" offset="0"/>
+                        <stop class="neon-end" offset="1"/>
+                    </linearGradient>
+                </defs>
+                <path pathLength="100" d="M304 350.5 L244 385 C207 406 182.5 446 182.5 488 C182.5 545 229 588.5 289 588.5 C311 588.5 333 582 353 571 L414 535.5"/>
+                <path pathLength="100" d="M326 462 L514 352"/>
+                <path pathLength="100" d="M532.5 466.5 L594 431 C631 410 655.5 370 655.5 328 C655.5 271 608 227 548 227 C528 227 507 233 487 244 L425.5 279.5"/>
+            </svg>
+            <img src="./assets/images/logo.png" alt="" width="688" height="408">
+        </div>
+    </div>
+
     <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
     <header class="site-header">
@@ -82,7 +109,7 @@
                         <path pathLength="100" d="M295.5 189.5 L357 154 C377 143 398 137 418 137 C478 137 525.5 181 525.5 238 C525.5 280 501 320 464 341 L402.5 376.5"/>
                     </svg>
                     <div class="phone phone-front">
-                        <img class="screen" src="./assets/images/odonto-excellence.jpg" alt="Página criada para a campanha Odonto Excellence, aberta no celular" width="261" height="530">
+                        <img class="screen" src="./assets/images/dj-siddd.jpg" alt="Site do DJ SIDDD aberto no celular" width="400" height="812">
                         <img class="frame" src="./assets/mockup.png" alt="" width="823" height="1677">
                     </div>
                     <div class="phone phone-back">

@@ -4,6 +4,25 @@ const EMAIL = 'nextlink018@gmail.com';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /* =====================
+   Abertura: clique, tecla ou rolagem pulam direto para o site
+   ===================== */
+
+const skipEvents = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+
+function skipIntro() {
+    document.documentElement.classList.add('skip-intro');
+    skipEvents.forEach((name) => window.removeEventListener(name, skipIntro));
+}
+
+skipEvents.forEach((name) => window.addEventListener(name, skipIntro, { passive: true }));
+
+document.querySelector('.intro').addEventListener('animationend', (event) => {
+    if (event.target.classList.contains('intro') && !event.pseudoElement) {
+        skipEvents.forEach((name) => window.removeEventListener(name, skipIntro));
+    }
+});
+
+/* =====================
    Menu mobile
    ===================== */
 
