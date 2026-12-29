@@ -3,13 +3,13 @@
    30% neutros claros: --white e --light
    10% destaque: roxo neon (botões, elo, ícones e escolhas ativas) */
 :root {
-    --background: #1C1C1C;
+    --background: #0C0C0E;
     --white: #FAFAFA;
     --light: #EEEEEE;
     --black: #000;
     --dark: #1F1F1F;
 
-    --gray: #292929;
+    --gray: #18181B;
     --light-gray: #3A3A3A;
     --dark-gray: #272727;
     --text-gray: #C9C9C9;
